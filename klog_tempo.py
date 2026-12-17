@@ -250,7 +250,8 @@ def main():
         totals, skipped = parse_klog(source.read_text(encoding='utf-8'),
                                      args.first.isoformat(), args.last.isoformat())
         print(f'Range: {args.first} to {args.last}')
-        print(f'Skipped {skipped} entries in this range without a leading Jira key or with an open range.')
+        if skipped > 0:
+            print(f'Skipped {skipped} entries in this range without a leading Jira key or with an open range.')
         if not args.url:
             raise ValueError('supply --url (or TEMPO_URL)')
         sync(Tempo(args.url, token=os.getenv('TEMPO_TOKEN')),
